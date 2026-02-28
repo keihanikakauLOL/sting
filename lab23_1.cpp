@@ -42,15 +42,16 @@ void importDataFromFile(string filename, vector<string> &names, vector<int> &sco
 }
 
 void getCommand(string &command, string &key){
+    string temp;
     cout << "Please input your command:" << endl;
-    cin >> command;
-    
-    if (toUpperStr(command) == "GRADE" || toUpperStr(command) == "NAME") {
-        cin >> key;
-    }
-    else {
-        key = "trash";
-    }
+    getline(cin, temp);
+    const char * Ctemp = temp.c_str();
+    char Ccommand[100];
+    char Cname[100];
+    char format[] = "%s %[^\n]";
+    sscanf(Ctemp, format, Ccommand, Cname);
+    command = Ccommand;
+    key = Cname;
 }
 
 void searchName(vector<string> &names, vector<int> &scores, vector<char> &grades, string key){
